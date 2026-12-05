@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image to PDF - WOLF TOOLS</title>
+<style>
+body{background:#080d19;color:white;font-family:Arial;text-align:center;padding:20px}
+.panel{background:#111b2d;padding:25px;border-radius:18px}
+button{background:#38bdf8;border:0;padding:15px;border-radius:10px;margin:20px;font-weight:bold}
+input{max-width:100%}
+a{color:#38bdf8}
+</style>
+</head>
+<body>
+<a href="index.html">← Home</a>
+<h1>📄 Image to PDF</h1>
+<p>Convert multiple images into one PDF.</p>
+<div class="panel">
+<input type="file" id="files" accept="image/*" multiple>
+<br>
+<button onclick="convert()">Download PDF</button>
+<p id="status"></p>
+</div>
+<script src="jspdf.min.js"></script>
+<script>
+async function convert(){
+const files=document.getElementById('files').files;
+const status=document.getElementById('status');
+if(!files.length)return alert('Select images first');
+try{
+const {jsPDF}=window.jspdf;
+const pdf=new jsPDF();
+status.textContent='Converting...';
+for(let i=0;i<files.length;i++){
+const img=await createImageBitmap(files[i]);
+const c=document.createElement('canvas');
+const scale=Math.min(1,2000/Math.max(img.width,img.height));
+c.width=Math.max(1,Math.round(img.width*scale));
+c.height=Math.max(1,Math.round(img.height*scale));
+const ctx=c.getContext('2d');
+ctx.fillStyle='white';
+ctx.fillRect(0,0,c.width,c.height);
+ctx.drawImage(img,0,0,c.width,c.height);
+img.close();
+if(i>0)pdf.addPage();
+const r=Math.min(190/c.width,277/c.height);
+const w=c.width*r,h=c.height*r;
+pdf.addImage(c.toDataURL('image/jpeg',0.9),'JPEG',(210-w)/2,(297-h)/2,w,h);
+}
+pdf.save('wolf-document.pdf');
+status.textContent='PDF ready!';
+}catch(e){status.textContent='Conversion failed. Try another image.';}
+}
+</script>
+</body>
+</html>

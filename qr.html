@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WOLF QR Generator</title>
+<style>
+body{background:#080d19;color:white;font-family:Arial;padding:20px;text-align:center}
+input{width:90%;padding:15px;background:#172238;color:white;border:1px solid #38bdf8;border-radius:12px}
+button{background:#38bdf8;border:0;padding:14px;margin:15px;border-radius:10px;font-weight:bold}
+#qr{background:white;padding:20px;width:fit-content;margin:20px auto;border-radius:12px}
+a{color:#38bdf8}
+</style>
+</head>
+<body>
+<a href="index.html">← Home</a>
+<h1>QR Code Generator</h1>
+<p>Convert any text or link into a QR code.</p>
+<input id="data" placeholder="Enter text or URL">
+<button onclick="generate()">Generate QR</button>
+<div id="qr" hidden></div>
+<script src="qrcode.min.js"></script>
+<script>
+function generate(){
+const value=document.getElementById('data').value.trim();
+if(!value)return alert('Enter text first');
+const qr=document.getElementById('qr');
+qr.innerHTML='';
+qr.hidden=false;
+try{
+new QRCode(qr,{text:value,width:220,height:220});
+}catch(e){qr.hidden=true;alert('Unable to generate QR. Try shorter text.');}
+}
+</script>
+</body>
+</html>

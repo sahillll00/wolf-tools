@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stylish Text Generator</title>
+<style>
+body{background:#080d19;color:white;font-family:Arial;padding:20px}
+textarea{width:94%;padding:12px;background:#172238;color:white;border:1px solid #38bdf8;border-radius:12px;font-size:18px}
+.result{background:#111b2d;padding:18px;margin:12px 0;border-radius:12px;overflow-wrap:anywhere}
+button{background:#38bdf8;border:0;padding:10px;border-radius:8px;margin-top:12px}
+a{color:#38bdf8}
+</style>
+</head>
+<body>
+<a href="index.html">← Home</a>
+<h1>✨ Stylish Text Generator</h1>
+<textarea id="input" placeholder="Enter your text..." oninput="generate()"></textarea>
+<div id="output"></div>
+<script>
+function generate(){
+const t=document.getElementById('input').value;
+const out=document.getElementById('output');
+out.replaceChildren();
+const styles=[[0x1D400,0x1D41A],[0x1D468,0x1D482],[0x1D670,0x1D68A],[0x1D5D4,0x1D5EE],[0xFF21,0xFF41]];
+styles.forEach(([a,b])=>{
+const s=Array.from(t,c=>{
+const n=c.codePointAt(0);
+return n>=65&&n<=90?String.fromCodePoint(a+n-65):n>=97&&n<=122?String.fromCodePoint(b+n-97):c;
+}).join('');
+const d=document.createElement('div');
+d.className='result';
+d.textContent=s;
+const btn=document.createElement('button');
+btn.textContent='Copy';
+btn.onclick=async()=>{
+try{
+await navigator.clipboard.writeText(s);
+btn.textContent='Copied!';
+}catch(e){btn.textContent='Select text to copy';}
+};
+d.appendChild(document.createElement('br'));
+d.appendChild(btn);
+out.appendChild(d);
+});
+}
+</script>
+</body>
+</html>

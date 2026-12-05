@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Age Calculator - WOLF TOOLS</title>
+<style>
+body{background:#080d19;color:white;font-family:Arial;text-align:center;padding:25px}
+input,button{padding:15px;border:0;border-radius:10px;margin:10px}
+button{background:#38bdf8;font-weight:bold}
+#result{background:#111b2d;padding:25px;border-radius:15px;font-size:24px}
+a{color:#38bdf8}
+</style>
+</head>
+<body>
+<a href="index.html">← Home</a>
+<h1>🎂 Age Calculator</h1>
+<p>Select your date of birth</p>
+<input type="date" id="dob">
+<br>
+<button onclick="calculate()">Calculate Age</button>
+<div id="result">Your age will appear here</div>
+<script>
+function calculate(){
+const v=document.getElementById('dob').value;
+if(!v)return alert('Select your date of birth');
+const d=new Date(v+'T00:00:00');
+const n=new Date();
+if(d>n)return alert('Invalid date');
+let y=n.getFullYear()-d.getFullYear();
+if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))y--;
+document.getElementById('result').textContent=y+' years old';
+}
+</script>
+</body>
+</html>
